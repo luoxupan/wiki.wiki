@@ -57,8 +57,30 @@ HTTPS在传输数据之前需要客户端（浏览器）与服务端（网站）
 在这个过程中，公钥负责加密，私钥负责解密，数据在传输过程中即使被截获，攻击者由于没有私钥，因此也无法破解。
 非对称加密算法的加解密速度低于对称加密算法，但是安全性更高。
 
+### [css会不会阻塞js加载、执行](https://juejin.im/post/6844903667733118983)
+1. css加载不会阻塞DOM树的解析
+2. css加载会阻塞DOM树的渲染
+3. css加载会阻塞后面js语句的执行、
 
+#### webkit渲染过程
 
+![1659db14e773f9cc](https://user-images.githubusercontent.com/7278711/99475339-4f24c400-2989-11eb-8690-78ff342bcbce.png)
+
+#### Gecko渲染过程
+
+![image](https://user-images.githubusercontent.com/7278711/99475361-5a77ef80-2989-11eb-8f2a-25219e7c1a99.png)
+
+从上面两个流程图我们可以看出来，浏览器渲染的流程如下：
+
+HTML解析文件，生成DOM Tree，解析CSS文件生成CSSOM Tree
+将Dom Tree和CSSOM Tree结合，生成Render Tree(渲染树)
+根据Render Tree渲染绘制，将像素渲染到屏幕上。
+
+从流程我们可以看出来
+
+DOM解析和CSS解析是两个并行的进程，所以这也解释了为什么CSS加载不会阻塞DOM的解析。
+然而，由于Render Tree是依赖于DOM Tree和CSSOM Tree的，所以他必须等待到CSSOM Tree构建完成，也就是CSS资源加载完成(或者CSS资源加载失败)后，才能开始渲染。因此，CSS加载是会阻塞Dom的渲染的。
+由于js可能会操作之前的Dom节点和css样式，因此浏览器会维持html中css和js的顺序。因此，样式表会在后面的js执行前先加载执行完毕。所以css会阻塞后面js的执行。
 
 
 
