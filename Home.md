@@ -82,7 +82,11 @@ DOM解析和CSS解析是两个并行的进程，所以这也解释了为什么CS
 然而，由于Render Tree是依赖于DOM Tree和CSSOM Tree的，所以他必须等待到CSSOM Tree构建完成，也就是CSS资源加载完成(或者CSS资源加载失败)后，才能开始渲染。因此，CSS加载是会阻塞Dom的渲染的。
 由于js可能会操作之前的Dom节点和css样式，因此浏览器会维持html中css和js的顺序。因此，样式表会在后面的js执行前先加载执行完毕。所以css会阻塞后面js的执行。
 
-
+### 关于this如何被设置有四个规则：
+1. foo()：非strict模式中，将this设置为全局对象；在strict模式中，this将会是undefined。
+2. obj1.foo()：将this设置为对象obj1。
+3. foo.call(obj2)：将this设置为对象obj2。
+4. new foo()：将this设置为一个新的空对象。
 
 
 
