@@ -5,6 +5,10 @@
 2. 将webpack的optimization.usedExports设置为true, production环境默认设置为true（webpack编译时在代码里打上“unused harmony export ***”标记）
 3. webpack将代码压缩的时候（mode为"production"自动压缩）会把标记为“unused harmony export ***”的代码删除
 
+### [当浏览器遇到一个 script 标记时，DOM 构建将暂停，直至脚本完成执行。](https://developers.google.com/web/fundamentals/performance/critical-rendering-path/adding-interactivity-with-javascript)
+![image](https://user-images.githubusercontent.com/7278711/101481958-e67da580-3990-11eb-8d55-27554e9618ec.png)
+
+
 ### Cookie
 HTTP 协议是无状态的，主要是为了让 HTTP 协议尽可能简单，使得它能够处理大量事务。HTTP/1.1 引入 Cookie 来保存状态信息。
 
