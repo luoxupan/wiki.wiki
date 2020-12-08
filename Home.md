@@ -62,6 +62,11 @@ HTTPS在传输数据之前需要客户端（浏览器）与服务端（网站）
 2. css加载会阻塞DOM树的渲染
 3. css加载会阻塞后面js语句的执行、
 
+### [阻塞渲染的 CSS](https://developers.google.com/web/fundamentals/performance/critical-rendering-path/render-blocking-css)
+![image](https://user-images.githubusercontent.com/7278711/101467187-f8554d80-397c-11eb-978b-54575900c33e.png)
+![image](https://user-images.githubusercontent.com/7278711/101467404-3bafbc00-397d-11eb-85ec-36d65e314249.png)
+
+
 #### webkit渲染过程
 
 ![1659db14e773f9cc](https://user-images.githubusercontent.com/7278711/99475339-4f24c400-2989-11eb-8690-78ff342bcbce.png)
