@@ -5,6 +5,53 @@
 2. 将webpack的optimization.usedExports设置为true, production环境默认设置为true（webpack编译时在代码里打上“unused harmony export ***”标记）
 3. webpack将代码压缩的时候（mode为"production"自动压缩）会把标记为“unused harmony export ***”的代码删除
 
+### 拆箱转换
+在 JavaScript 标准中，规定了 ToPrimitive 函数，它是对象类型到基本类型的转换（即，拆箱转换）。
+
+对象到 String 和 Number 的转换都遵循“先拆箱再转换”的规则。通过拆箱转换，把对象变成基本类型，再从基本类型转换为对应的 String 或者 Number。
+
+拆箱转换会尝试调用 valueOf 和 toString 来获得拆箱后的基本类型。如果 valueOf 和 toString 都不存在，或者没有返回基本类型，则会产生类型错误 TypeError。
+```js
+var o = {
+  valueOf : () => {console.log("valueOf"); return {}},
+  toString : () => {console.log("toString"); return {}}
+}
+
+o * 2
+// valueOf
+// toString
+// TypeError
+```
+我们定义了一个对象 o，o 有 valueOf 和 toString 两个方法，这两个方法都返回一个对象，然后我们进行 o*2 这个运算的时候，你会看见先执行了 valueOf，接下来是 toString，最后抛出了一个 TypeError，这就说明了这个拆箱转换失败了。到 String 的拆箱转换会优先调用 toString。
+
+我们把刚才的运算从 o*2 换成 String(o)，那么你会看到调用顺序就变了。
+```js
+var o = {
+  valueOf : () => {console.log("valueOf"); return {}},
+  toString : () => {console.log("toString"); return {}}
+}
+
+String(o)
+// toString
+// valueOf
+// TypeError
+```
+在 ES6 之后，还允许对象通过显式指定 @@toPrimitive Symbol 来覆盖原有的行为。
+```js
+var o = {
+  valueOf : () => {console.log("valueOf"); return {}},
+  toString : () => {console.log("toString"); return {}}
+}
+
+o[Symbol.toPrimitive] = () => {console.log("toPrimitive"); return "hello"}
+
+console.log(o + "")
+// toPrimitive
+// hello
+```
+
+
+
 ### 如何比较0.1 + 0.2 === 0.3
 > Math.abs(0.1 + 0.2 - 0.3) <= Number.EPSILON
 
