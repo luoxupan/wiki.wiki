@@ -7,6 +7,7 @@
 
 ### 如何比较0.1 + 0.2 === 0.3
 > Math.abs(0.1 + 0.2 - 0.3) <= Number.EPSILON
+
 > Number.EPSILON是JavaScript 提供的最小精度值
 
 ### [当浏览器遇到一个 script 标记时，DOM 构建将暂停，直至脚本完成执行。](https://developers.google.com/web/fundamentals/performance/critical-rendering-path/adding-interactivity-with-javascript)
