@@ -9,17 +9,17 @@ sum((cb) => cb(12, 3))
         
 ``` js
 <script>
-  var url = 'http://api.ygxqqx.com/weather.php?callback=__onGetData__';
-	window.__onGetData__ = function(ret) {
+  var url = 'http://api.ygxqqx.com/weather.php?callback=__onGetData__'; 
+  window.__onGetData__ = function(ret) {
     console.log(ret);
-	}
-	function jsonp(url) {
-    var script = document.createElement('script');
-    script.src = url;
-    document.head.appendChild(script);
-    document.head.removeChild(script);
-	}
-	jsonp(url);
+  }
+  function jsonp(url) {
+  var script = document.createElement('script');
+  script.src = url;
+  document.head.appendChild(script);
+  document.head.removeChild(script);
+ }
+ jsonp(url);
 </script>
 ```
 ---
