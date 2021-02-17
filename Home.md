@@ -5,23 +5,6 @@ var sum = new Function('func', 'func((a, b) => console.log(a + b))');
 sum((cb) => cb(12, 3))
 ```
 
-### &sect; [jsonp](https://zhuanlan.zhihu.com/p/22600501?refer=study-fe)
-        
-``` js
-<script>
-  var url = 'http://api.ygxqqx.com/weather.php?callback=__onGetData__'; 
-  window.__onGetData__ = function(ret) {
-    console.log(ret);
-  }
-  function jsonp(url) {
-  var script = document.createElement('script');
-  script.src = url;
-  document.head.appendChild(script);
-  document.head.removeChild(script);
- }
- jsonp(url);
-</script>
-```
 ---
 
 # &sect; [闭包](https://zhuanlan.zhihu.com/p/22486908?refer=study-fe)
