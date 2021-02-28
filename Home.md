@@ -1,3 +1,14 @@
+## 精确获取页面元素位置的方式[getBoundingClientRect](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/getBoundingClientRect)
+
+那就是使用getBoundingClientRect()方法。它返回一个对象，其中包含了left、right、top、bottom四个属性，分别对应了该元素的左上角和右下角相对于浏览器窗口（viewport）左上角的距离。
+```js
+var X = this.getBoundingClientRect().left;
+var Y = this.getBoundingClientRect().top;
+// 再加上滚动距离，就可以得到绝对位置
+var X = this.getBoundingClientRect().left+document.documentElement.scrollLeft;
+var Y = this.getBoundingClientRect().top+document.documentElement.scrollTop; 
+```
+
 # &sect; 事件循环机制
 
 1. 由于JavaScript是单线程
