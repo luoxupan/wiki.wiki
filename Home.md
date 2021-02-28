@@ -1,3 +1,5 @@
+## 浏览器如何预览图片，假设我要上传图片，未上传前我想在浏览器看到我待上传的图片？
+
 ## 文件上传如何实现？，除了input还有什么别的方法？
 
 ## 精确获取页面元素位置的方式[getBoundingClientRect](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/getBoundingClientRect)
