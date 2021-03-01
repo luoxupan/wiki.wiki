@@ -1,3 +1,16 @@
+## BFC
+
+> BFC （块级格式化上下文），是一个独立的渲染区域，让处于 BFC 内部的元素与外部的元素相互隔离，使内外元素的定位不会相互影响。
+
+触发条件:
+
+* 根元素
+* position: absolute/fixed
+* display: inline-block / table
+* float 元素
+* ovevflow !== visible
+
+
 ## 盒模型
 > 盒模型是css中重要的基础知识，也是必考的基础知识
 
