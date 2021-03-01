@@ -1,3 +1,19 @@
+## 盒模型
+> 盒模型是css中重要的基础知识，也是必考的基础知识
+
+盒模型的组成，由里向外content,padding,border,margin.
+
+在IE盒子模型中，width表示content+padding+border这三个部分的宽度
+
+在标准的盒子模型中，width指content部分的宽度
+
+box-sizing的使用
+```js
+box-sizing: content-box 是W3C盒子模型
+box-sizing: border-box 是IE盒子模型
+```
+box-sizing的默认属性是content-box
+
 ## 画一条0.5px的直线
 
 > 考查的是css3的transform
