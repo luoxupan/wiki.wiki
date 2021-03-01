@@ -56,7 +56,7 @@ var X = this.getBoundingClientRect().left+document.documentElement.scrollLeft;
 var Y = this.getBoundingClientRect().top+document.documentElement.scrollTop; 
 ```
 
-# &sect; 事件循环机制
+# 事件循环机制
 
 1. 由于JavaScript是单线程
 2. JavaScript代码执行过程中，除了依靠函数调用栈来搞定函数的执行顺序外，还依靠任务队列(task queue)来搞定另外一些代码的执行。
@@ -74,7 +74,7 @@ sum((cb) => cb(12, 3))
 
 ---
 
-# &sect; [闭包](https://zhuanlan.zhihu.com/p/22486908?refer=study-fe)
+# [闭包](https://zhuanlan.zhihu.com/p/22486908?refer=study-fe)
 
 > 「函数」和「函数内部能访问到的变量」（也叫环境）的总和，就是一个闭包。
 
@@ -88,7 +88,7 @@ function foo() {
 ```
 ---
 
-# &sect; 用原生JavaScript实现事件代理
+# 用原生JavaScript实现事件代理
 
 ``` js
 function delegate(element, targetSelector, type, handler) {
@@ -104,7 +104,7 @@ function delegate(element, targetSelector, type, handler) {
 ```
 ----
 
-# &sect; 用正则匹配,替换目标字符串
+# 用正则匹配,替换目标字符串
 
 ``` js
 function icdSearchProcess(srchStr, icdMap) { // srchStr为处理的字符串，icdMap为替换规则的JSON数据格式
@@ -137,7 +137,7 @@ function icdSearchProcess(srchStr, icdMap) { // srchStr为处理的字符串，i
 ```
 ---
 
-# &sect; arguments 转化为数组
+# arguments 转化为数组
 
 ### 使用Array的slice方法
 
