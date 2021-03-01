@@ -8,7 +8,7 @@
 * position: absolute/fixed
 * display: inline-block / table
 * float 元素
-* ovevflow !== visible
+* overflow !== visible
 
 
 ## 盒模型
