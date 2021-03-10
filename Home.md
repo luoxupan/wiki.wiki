@@ -8,16 +8,22 @@
 const s = new Date().getSeconds();
 
 setTimeout(function() {
-  // 输出 "2"，表示回调函数并没有在 500 毫秒之后立即执行
+  // 输出 "2"，表示回调函数并没有在 2000 毫秒之后立即执行
   console.log("Ran after " + (new Date().getSeconds() - s) + " seconds");
-}, 500);
+}, 2000);
 
 while(true) {
-  if(new Date().getSeconds() - s >= 2) {
+  if(new Date().getSeconds() - s >= 5) {
     console.log("Good, looped for 2 seconds");
     break;
   }
 }
+/**
+ * 上述代码是怎么执行的:
+ * 1. 回调函数进入Event Table并注册,计时开始。
+ * 2. 执行while代码，很慢，非常慢，计时仍在继续。
+ * 3. 2秒到了，计时事件timeout完成，回调函数进入Event Queue，但是while代码也太慢了吧，还没执行完，只好等着。
+ */
 ```
 
 ## BFC
