@@ -1,3 +1,21 @@
+## 没有高度的inline-block，父元素却有高度
+```html
+<div style="background-color: red;">
+  <div style="display: inline-block;"></div>
+</div>
+```
+来自 http://www.w3.org/TR/CSS2/visuren.html#inline-boxes
+
+**inline-block**
+
+This value causes an element to generate an inline-level block container. The inside of an inline-block is formatted as a block box, and the element itself is formatted as an atomic inline-level box.
+
+**inline**
+
+This value causes an element to generate one or more inline boxes.
+
+每个inline-block元素都会没看做line-level的box，他们在他们自己的inline formatting 上下文中被视为一个透明的box，所以会占据空间。
+
 ## BigInt
 
 `BigInt` 是一种特殊的数字类型，它提供了对任意长度整数的支持。
