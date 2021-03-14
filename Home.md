@@ -1,3 +1,27 @@
+## BigInt
+
+`BigInt` 是一种特殊的数字类型，它提供了对任意长度整数的支持。
+
+创建 `bigint` 的方式有两种：在一个整数字面量后面加 `n` 或者调用 BigInt 函数，该函数从字符串、数字等中生成 bigint。
+```js
+const bigint = 1234567890123456789012345678901234567890n;
+
+const sameBigint = BigInt("1234567890123456789012345678901234567890");
+
+const bigintFromNumber = BigInt(10); // 与 10n 相同
+```
+如果有需要，我们应该显式地转换它们：使用 `BigInt()` 或者 `Number()`，像这样：
+```js
+let bigint = 1n;
+let number = 2;
+
+// 将 number 转换为 bigint
+alert(bigint + BigInt(number)); // 3
+
+// 将 bigint 转换为 number
+alert(Number(bigint) + number); // 3
+```
+
 ## setTimeout [第二个参数的含义](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/EventLoop#%E6%B7%BB%E5%8A%A0%E6%B6%88%E6%81%AF)
 
 > 第二个参数默认(最小值)为1ms
