@@ -1,3 +1,24 @@
+## CSS画出一个美丽的滚动条
+```css
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #dedee3;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+```
+
 ## 没有高度的inline-block，父元素却有高度
 ```html
 <div style="background-color: red;">
