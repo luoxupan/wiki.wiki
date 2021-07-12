@@ -97,36 +97,6 @@ while(true) {
 唯一需要注意的一点是，对于`setInterval(fn,ms)`来说，我们已经知道不是每过ms秒会执行一次fn，而是每过ms秒，会有fn进入Event Queue。 **一旦setInterval的回调函数fn执行时间超过了延迟时间ms，那么就完全看不出来有时间间隔了。** 这句话请读者仔细品味。
 
 
-
-## BFC
-
-> BFC （块级格式化上下文），是一个独立的渲染区域，让处于 BFC 内部的元素与外部的元素相互隔离，使内外元素的定位不会相互影响。
-
-触发条件:
-
-* 根元素
-* position: absolute/fixed
-* display: inline-block / table
-* float 元素
-* overflow !== visible
-
-
-## 盒模型
-> 盒模型是css中重要的基础知识，也是必考的基础知识
-
-盒模型的组成，由里向外content,padding,border,margin.
-
-在IE盒子模型中，width表示content+padding+border这三个部分的宽度
-
-在标准的盒子模型中，width指content部分的宽度
-
-box-sizing的使用
-```js
-box-sizing: content-box 是W3C盒子模型
-box-sizing: border-box 是IE盒子模型
-```
-box-sizing的默认属性是content-box
-
 ## 画一条0.5px的直线
 
 > 考查的是css3的transform
