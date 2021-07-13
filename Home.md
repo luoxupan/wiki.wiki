@@ -147,20 +147,6 @@ sum((cb) => cb(12, 3))
 ---
 
 
-# 用原生JavaScript实现事件代理
-
-``` js
-function delegate(element, targetSelector, type, handler) {
-  element.addEventListener(type, function(event) {
-    var event = event || window.event;
-    var targets = Array.prototype.slice.call(element.querySelectorAll(targetSelector));
-    var target = event.target || event.srcElement;;
-    if (targets.indexOf(target) != -1) {
-      return handler.apply(target, arguments);
-    }
-  }, false);
-}
-```
 ----
 
 # 用正则匹配,替换目标字符串
@@ -194,33 +180,8 @@ function icdSearchProcess(srchStr, icdMap) { // srchStr为处理的字符串，i
   return retVal.replace(reg1, regReplaceFunc);
 }
 ```
----
 
-# arguments 转化为数组
 
-### 使用Array的slice方法
-
-``` js
-Array.prototype.slice.call(arguments);
-```
-### 使用原生JavaScript实现自己的slice方法
-
-``` js
-Array.prototype.slice = function(start, end) {
-  var ret = [];
-  start = start || 0;
-  end = end || this.length;
-  for (let i = start; i < end; ++i) {
-    ret.push(this[i]);
-  }
-  return ret;
-};
-function test_slice() {
-  console.log(Array.prototype.slice.call(arguments));
-}
-test_slice(1, 2, 3, 5);
-// [ 1, 2, 3, 5 ]
-```
 ----
 
 
