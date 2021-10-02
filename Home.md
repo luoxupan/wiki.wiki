@@ -137,45 +137,21 @@ var Y = this.getBoundingClientRect().top+document.documentElement.scrollTop;
 5. micro-task大概包括: **process.nextTick, Promise**, Object.observe(已废弃), MutationObserver(html5新特性)
 6. setTimeout/Promise等我们称之为任务源。来自不同任务源的任务会进入到不同的任务队列，而进入任务队列的是他们指定的具体执行任务。
 
-
-### new Function
-```js
-var sum = new Function('func', 'func((a, b) => console.log(a + b))');
-sum((cb) => cb(12, 3))
-```
-
 ---
 
 # 用正则匹配,替换目标字符串
 
 ``` js
-function icdSearchProcess(srchStr, icdMap) { // srchStr为处理的字符串，icdMap为替换规则的JSON数据格式
-  var reg1 = /(\[就诊\.诊断\.标准化后的诊断名称\])\s+?(包含|不包含)\s+?([\u4E00-\u9FFF\w,]+)/g;
-  var reg2 = /(\[就诊\.诊断\.标准化后的疾病编码（ICD10）\])\s+?(包含|不包含)\s+?([\w,]+)/g;
-
-  var regReplaceFunc = function (match, m1, m2, m3) { // 替换函数，m1，m2，m3 分别为对应匹配到的字符串                         
-    var array = m3.split(",");
-    var mm3 = "";
-    for (var i = 0; i < array.length; ++i) {
-      if (icdMap[array[i]] && icdMap[array[i]] !== "") {
-        mm3 = mm3 + "," + icdMap[array[i]];
-      }
-    }
-
-    if (mm3 !== "") {
-      mm3 = mm3.substr(1);
-      if (m1 === "[就诊.诊断.标准化后的诊断名称]") {
-        return "[就诊.诊断.标准化后的疾病编码（ICD10）]" + " " + m2 + " " + mm3;
-      } else {
-        return m1 + " " + m2 + " " + mm3;
-      }
-    } else {
-      return match;
-    }
+// 正则匹配替换
+function tranformMsg(string, keyword) {
+  // var reg = /@\w+/g;
+  var reg = new RegExp(`(@\\w+_${keyword}|@\\w+)`, 'g');
+  var regReplaceFunc = function (match) {
+    return `<a href='https://ddp.com/profile/${match}'>${match}</a>`
   };
-  var retVal = srchStr.replace(reg2, regReplaceFunc);
-  return retVal.replace(reg1, regReplaceFunc);
+  return string.replaceAll(reg, regReplaceFunc);
 }
+tranformMsg('@sds_4353ff_把九点半@nihao 第三方不仅是对', '把');
 ```
 
 
