@@ -35,7 +35,7 @@ This value causes an element to generate an inline-level block container. The in
 
 This value causes an element to generate one or more inline boxes.
 
-每个inline-block元素都会没看做line-level的box，他们在他们自己的inline formatting 上下文中被视为一个透明的box，所以会占据空间。
+每个inline-block元素都会没看做line-level的box，他们在他们自己的inline formatting 上下文中被视为一个**透明的box，所以会占据空间**。
 
 ## BigInt
 
@@ -125,26 +125,9 @@ var X = this.getBoundingClientRect().left+document.documentElement.scrollLeft;
 var Y = this.getBoundingClientRect().top+document.documentElement.scrollTop; 
 ```
 
-# 用正则匹配,替换目标字符串
-
-``` js
-// 正则匹配替换
-function tranformMsg(string, keyword) {
-  // var reg = /@\w+/g;
-  var reg = new RegExp(`(@\\w+_${keyword}|@\\w+)`, 'g');
-  var regReplaceFunc = function (match) {
-    return `<a href='https://ddp.com/profile/${match}'>${match}</a>`
-  };
-  return string.replaceAll(reg, regReplaceFunc);
-}
-tranformMsg('@sds_4353ff_把九点半@nihao 第三方不仅是对', '把');
-```
-
-
 ----
 
-
-### ⊙ 记住“visibility:hidden”和“display：none”之间的不同，“visibility:hidden”将元素设置为不可见，但是同样在布局上占领一定空间（例如，它会被渲染成为空盒子），但是“display:none”的元素是将节点从整个render tree中移除，所以不是布局中的一部分
+### 记住“visibility:hidden”和“display：none”之间的不同，“visibility:hidden”将元素设置为不可见，但是同样在布局上占领一定空间（例如，它会被渲染成为空盒子），但是“display:none”的元素是将节点从整个render tree中移除，所以不是布局中的一部分
 
 ## this都是指向实例化对象
 
